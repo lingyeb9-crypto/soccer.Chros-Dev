@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>サッカースタジアム</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(to bottom, #1a1a2e 0%, #16213e 100%);
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .stadium-container {
+            perspective: 1200px;
+            width: 90vw;
+            height: 90vh;
+            position: relative;
+        }
+
+        .stadium {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: rotate 30s linear infinite;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotateX(30deg) rotateY(0deg); }
+            100% { transform: rotateX(30deg) rotateY(360deg); }
+        }
+
+        .field {
+            position: absolute;
+            width: 600px;
+            height: 400px;
+            background: linear-gradient(90deg, #2d5016 0%, #3d6b1f 25%, #2d5016 50%, #3d6b1f 75%, #2d5016 100%);
+            border: 3px solid #fff;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotateX(90deg);
+            box-shadow: 0 0 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .center-circle {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            border: 2px solid #fff;
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .center-dot {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: #fff;
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .halfway-line {
+            position: absolute;
+            width: 2px;
+            height: 100%;
+            background: #fff;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .penalty-box {
+            position: absolute;
+            width: 120px;
+            height: 200px;
+            border: 2px solid #fff;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .penalty-box.left {
+            left: 0;
+        }
+
+        .penalty-box.right {
+            right: 0;
+        }
+
+        .goal-box {
+            position: absolute;
+            width: 50px;
+            height: 100px;
+            border: 2px solid #fff;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .goal-box.left {
+            left: 0;
+        }
+
+        .goal-box.right {
+            right: 0;
+        }
+
+        .goal {
+            position: absolute;
+            width: 60px;
+            height: 40px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .goal.left {
+            left: -30px;
+        }
+
+        .goal.right {
+            right: -30px;
+        }
+
+        .goal-post {
+            position: absolute;
+            background: #fff;
+        }
+
+        .goal-post.vertical {
+            width: 3px;
+            height: 100%;
+        }
+
+        .goal-post.horizontal {
+            width: 100%;
+            height: 3px;
+            top: 0;
+        }
+
+        .goal-post.left {
+            left: 0;
+        }
+
+        .goal-post.right {
+            right: 0;
+        }
+
+        .goal-net {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                0deg,
+                transparent,
+                transparent 8px,
+                rgba(255, 255, 255, 0.3) 8px,
+                rgba(255, 255, 255, 0.3) 10px
+            ),
+            repeating-linear-gradient(
+                90deg,
+                transparent,
+                transparent 8px,
+                rgba(255, 255, 255, 0.3) 8px,
+                rgba(255, 255, 255, 0.3) 10px
+            );
+        }
+
+        .stand {
+            position: absolute;
+            background: linear-gradient(to bottom, #c41e3a 0%, #8b1528 100%);
+            border: 2px solid #fff;
+        }
+
+        .stand.north {
+            width: 600px;
+            height: 100px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) translateY(-250px) rotateX(60deg);
+        }
+
+        .stand.south {
+            width: 600px;
+            height: 100px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) translateY(250px) rotateX(-60deg);
+        }
+
+        .stand.east {
+            width: 100px;
+            height: 400px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) translateX(350px) rotateY(-60deg);
+        }
+
+        .stand.west {
+            width: 100px;
+            height: 400px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) translateX(-350px) rotateY(60deg);
+        }
+
+        .seats {
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                0deg,
+                #c41e3a 0px,
+                #c41e3a 8px,
+                #8b1528 8px,
+                #8b1528 16px
+            );
+        }
+
+        .ball {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: radial-gradient(circle at 30% 30%, #fff, #e0e0e0);
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) translateZ(50px);
+            animation: bounce 2s ease-in-out infinite;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translate(-50%, -50%) translateZ(50px); }
+            50% { transform: translate(-50%, -50%) translateZ(100px); }
+        }
+
+        .scoreboard {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.8);
+            padding: 20px 40px;
+            border-radius: 10px;
+            color: #fff;
+            font-size: 24px;
+            font-weight: bold;
+            border: 2px solid #fff;
+            z-index: 100;
+            text-align: center;
+        }
+
+        .score {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .team {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .team-name {
+            font-size: 16px;
+            color: #aaa;
+        }
+
+        .team-score {
+            font-size: 36px;
+            color: #00ff00;
+        }
+
+        .vs {
+            font-size: 20px;
+            color: #666;
+        }
+
+        .lights {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #ffeb3b;
+            border-radius: 50%;
+            box-shadow: 0 0 20px #ffeb3b, 0 0 40px #ffeb3b;
+            animation: flicker 2s ease-in-out infinite;
+        }
+
+        @keyframes flicker {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+
+        .light1 { top: 10%; left: 20%; animation-delay: 0s; }
+        .light2 { top: 10%; right: 20%; animation-delay: 0.3s; }
+        .light3 { bottom: 10%; left: 20%; animation-delay: 0.6s; }
+        .light4 { bottom: 10%; right: 20%; animation-delay: 0.9s; }
+
+        .controls {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 15px;
+            z-index: 100;
+        }
+
+        .control-btn {
+            padding: 12px 24px;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            color: #fff;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .control-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .info {
+            position: absolute;
+            top: 120px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 14px;
+            text-align: center;
+            z-index: 100;
+        }
+    </style>
+</head>
+<body>
+    <div class="scoreboard">
+        <div class="score">
+            <div class="team">
+                <div class="team-name">ホーム</div>
+                <div class="team-score" id="homeScore">2</div>
+            </div>
+            <div class="vs">-</div>
+            <div class="team">
+                <div class="team-name">アウェイ</div>
+                <div class="team-score" id="awayScore">1</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="info">🎮 スペースキーでスコア更新</div>
+
+    <div class="stadium-container">
+        <div class="lights light1"></div>
+        <div class="lights light2"></div>
+        <div class="lights light3"></div>
+        <div class="lights light4"></div>
+
+        <div class="stadium" id="stadium">
+            <div class="field">
+                <div class="center-circle">
+                    <div class="center-dot"></div>
+                </div>
+                <div class="halfway-line"></div>
+                
+                <div class="penalty-box left">
+                    <div class="goal-box left"></div>
+                </div>
+                <div class="penalty-box right">
+                    <div class="goal-box right"></div>
+                </div>
+
+                <div class="goal left">
+                    <div class="goal-net"></div>
+                    <div class="goal-post vertical left"></div>
+                    <div class="goal-post vertical right"></div>
+                    <div class="goal-post horizontal"></div>
+                </div>
+
+                <div class="goal right">
+                    <div class="goal-net"></div>
+                    <div class="goal-post vertical left"></div>
+                    <div class="goal-post vertical right"></div>
+                    <div class="goal-post horizontal"></div>
+                </div>
+
+                <div class="ball"></div>
+            </div>
+
+            <div class="stand north">
+                <div class="seats"></div>
+            </div>
+            <div class="stand south">
+                <div class="seats"></div>
+            </div>
+            <div class="stand east">
+                <div class="seats"></div>
+            </div>
+            <div class="stand west">
+                <div class="seats"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="controls">
+        <button class="control-btn" onclick="toggleRotation()">⏯️ 回転</button>
+        <button class="control-btn" onclick="changeView()">📷 視点変更</button>
+        <button class="control-btn" onclick="updateScore()">⚽ スコア</button>
+    </div>
+
+    <script>
+        let isRotating = true;
+        let currentView = 0;
+        const stadium = document.getElementById('stadium');
+        const homeScoreEl = document.getElementById('homeScore');
+        const awayScoreEl = document.getElementById('awayScore');
+        let homeScore = 2;
+        let awayScore = 1;
+
+        const views = [
+            'rotateX(30deg) rotateY(0deg)',
+            'rotateX(45deg) rotateY(45deg)',
+            'rotateX(20deg) rotateY(90deg)',
+            'rotateX(60deg) rotateY(180deg)'
+        ];
+
+        function toggleRotation() {
+            isRotating = !isRotating;
+            if (isRotating) {
+                stadium.style.animation = 'rotate 30s linear infinite';
+            } else {
+                stadium.style.animation = 'none';
+            }
+        }
+
+        function changeView() {
+            isRotating = false;
+            stadium.style.animation = 'none';
+            currentView = (currentView + 1) % views.length;
+            stadium.style.transform = views[currentView];
+        }
+
+        function updateScore() {
+            if (Math.random() > 0.5) {
+                homeScore++;
+                homeScoreEl.textContent = homeScore;
+            } else {
+                awayScore++;
+                awayScoreEl.textContent = awayScore;
+            }
+            
+            homeScoreEl.style.transform = 'scale(1.3)';
+            awayScoreEl.style.transform = 'scale(1.3)';
+            setTimeout(() => {
+                homeScoreEl.style.transform = 'scale(1)';
+                awayScoreEl.style.transform = 'scale(1)';
+            }, 300);
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.code === 'Space') {
+                e.preventDefault();
+                updateScore();
+            }
+        });
+
+        homeScoreEl.style.transition = 'transform 0.3s ease';
+        awayScoreEl.style.transition = 'transform 0.3s ease';
+    </script>
+</body>
+</html>
